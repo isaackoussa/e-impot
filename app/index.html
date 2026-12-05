@@ -50,8 +50,9 @@ nav a:hover{background:var(--panel)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}
 @media(max-width:820px){.grid,.two{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px)}
-.alt{background:var(--panel)}
-.alt .card{background:var(--bg)}
+main>section:nth-of-type(even){background:var(--panel)}
+main>section:nth-of-type(even) .card{background:var(--bg)}
+main>section:nth-of-type(even) .card .card{background:var(--panel)}
 .kicker{color:var(--orange);font-weight:600}
 .steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
 .steps li{counter-increment:s;position:relative;padding:0 0 14px 48px}
@@ -100,19 +101,51 @@ footer{color:var(--soft);font-size:15px;border-top:1px solid var(--line)}
 footer ul{padding-left:18px;columns:2 280px}
 .small{font-size:15px;color:var(--soft)}
 @media(max-width:600px){table{font-size:14px}th,td{padding:8px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:600;flex:none;max-width:45%}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.tabs button[aria-pressed=true]{background:var(--green);color:#fff}
+.prog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 20px;padding:0;list-style:none;counter-reset:p}
+.prog li{counter-increment:p;border-top:5px solid var(--line);padding-top:6px;font-weight:600;font-size:15px;color:var(--soft)}
+.prog li::before{content:counter(p) ". "}
+.prog li.on{border-color:var(--orange);color:var(--ink)}
+.prog li.ok{border-color:var(--green);color:var(--ink)}
+.dossier td.n,.dossier th.n{text-align:right}
+.dossier tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:20px;background:color-mix(in srgb,var(--orange) 18%,transparent);white-space:nowrap}
+.fld{display:grid;gap:6px;margin-bottom:14px}
+.fld label{font-weight:600}
+.fld .in{display:flex;gap:8px;align-items:center}
+.fld input,.fld select,.calc input{font:16px "Source Sans 3",sans-serif;min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;text-align:right}
+.fld select{text-align:left}
+.fld .mk{flex:none;width:28px;font-weight:700;text-align:center}
+.fld.good input,.fld.good select{border-color:var(--green);border-width:2px}
+.fld.bad input,.fld.bad select{border-color:#c0392b;border-width:2px}
+.fld .hint{font-size:15px;color:#b03a2e}
+:root[data-theme=dark] .fld .hint{color:#ff9a8c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fld .hint{color:#ff9a8c}}
+.receipt{position:relative;overflow:hidden;border:2px dashed var(--green);border-radius:14px;padding:clamp(18px,3vw,28px);background:var(--bg)}
+.receipt{padding-bottom:64px!important}
+.receipt::after{content:"SIMULATION";position:absolute;right:16px;bottom:12px;transform:rotate(-6deg);font:700 30px Outfit,sans-serif;color:color-mix(in srgb,var(--orange) 30%,transparent);pointer-events:none}
+.receipt dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px}
+.receipt dt{margin:0;color:var(--soft);font-weight:400}
+.receipt dd{margin:0;color:var(--ink);font-weight:600}
+.calc{display:grid;gap:12px}
+.calc label{font-weight:600;display:grid;gap:6px}
+.calc output{display:block;font:700 clamp(26px,3.6vw,34px) Outfit,sans-serif;color:var(--green);white-space:nowrap}
+.sc{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}
+.sc>p{font-weight:600}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap">
   <h1>Apprendre à utiliser e-impôts</h1>
-  <p>Le parcours complet pour déclarer et payer les impôts de ton entreprise en ligne sur le portail de la DGI de Côte d'Ivoire : huit étapes, ton régime fiscal, le calendrier, DGI Mobile et un quiz. Clique sur une étape de la route.</p>
+  <p>Le parcours complet pour déclarer et payer les impôts de ton entreprise en ligne sur le portail de la DGI de Côte d'Ivoire : huit étapes, un atelier pour t'entraîner à déclarer, ton régime fiscal, le calendrier, DGI Mobile et un quiz. Clique sur une étape de la route.</p>
   <div class="meter"><div class="bar"><i id="pbar"></i></div><b id="ptxt">0 / 8 étapes</b></div>
 </div></header>
 <section class="band route"><div class="wrap"><div class="fig"><svg id="map" role="img" aria-label="Route des huit étapes"></svg></div></div></section>
 
 <nav aria-label="Sections"><div class="scroll">
-  <a href="#parcours">Parcours</a><a href="#regime">Mon régime</a><a href="#calendrier">Calendrier et taux</a><a href="#mobile">DGI Mobile</a><a href="#erreurs">Erreurs à éviter</a><a href="#faq">Questions et lexique</a><a href="#quiz">Quiz</a><a href="#sources">Sources</a>
+  <a href="#parcours">Parcours</a><a href="#pratique">Pratique</a><a href="#regime">Mon régime</a><a href="#calendrier">Calendrier et taux</a><a href="#mobile">DGI Mobile</a><a href="#erreurs">Erreurs à éviter</a><a href="#faq">Questions et lexique</a><a href="#quiz">Quiz</a><a href="#sources">Sources</a>
 </div></nav>
 
 <main>
@@ -126,7 +159,31 @@ footer ul{padding-left:18px;columns:2 280px}
   </aside>
 </div></section>
 
-<section class="band alt" id="regime"><div class="wrap">
+<section class="band" id="pratique"><div class="wrap">
+  <h2>Atelier pratique : fais ta première déclaration</h2>
+  <p>Entraîne-toi sur une entreprise fictive : lis ses factures du mois, remplis la déclaration, paie et récupère l'accusé. Rien n'est envoyé à la DGI, tout reste dans cette page. Chaque nouvel exercice change les chiffres.</p>
+  <div class="tabs" role="group" aria-label="Type d'exercice"><button id="tTVA" aria-pressed="true">Exercice TVA</button><button id="tITS" aria-pressed="false">Exercice ITS (salaires)</button><button id="tNew">Nouvel exercice</button></div>
+  <ol class="prog" id="prog"><li>Lire le dossier</li><li>Remplir</li><li>Payer</li><li>Accusé</li></ol>
+  <div class="two">
+    <div class="card" id="dos"></div>
+    <div class="card" id="frm" aria-live="polite"></div>
+  </div>
+  <div class="two" style="margin-top:28px">
+    <div class="card calc">
+      <h3>Ma TVA du mois, avec mes chiffres</h3>
+      <label for="cv">Total de mes ventes HT (FCFA)<input type="text" id="cv" inputmode="numeric" autocomplete="off" value="2 400 000"></label>
+      <label for="cd">Achats HT avec TVA sur la facture (FCFA)<input type="text" id="cd" inputmode="numeric" autocomplete="off" value="1 100 000"></label>
+      <div id="cout"></div>
+      <p class="small">Valeurs d'exemple pré-remplies. Ne compte que les achats auprès de fournisseurs qui facturent la TVA.</p>
+    </div>
+    <div class="card">
+      <h3>Mises en situation</h3>
+      <div id="scn"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="regime"><div class="wrap">
   <h2>Quel est le régime de mon entreprise ?</h2>
   <p>Ton régime fiscal dépend surtout de ton chiffre d'affaires annuel TTC. Il décide de ce que tu paies et de la façon dont tu déclares.</p>
   <div class="two" style="margin-top:18px">
@@ -177,7 +234,7 @@ footer ul{padding-left:18px;columns:2 280px}
   </div>
 </div></section>
 
-<section class="band alt" id="mobile"><div class="wrap two">
+<section class="band" id="mobile"><div class="wrap two">
   <div>
     <h2>Payer avec DGI Mobile</h2>
     <p>DGI Mobile est l'application de la DGI pour payer certains impôts par mobile money, sans passer par la banque. La DGI la recommande notamment pour les petits contribuables et l'impôt foncier.</p>
@@ -200,7 +257,7 @@ footer ul{padding-left:18px;columns:2 280px}
   <div class="cards" id="errs"></div>
 </div></section>
 
-<section class="band alt" id="faq"><div class="wrap two">
+<section class="band" id="faq"><div class="wrap two">
   <div><h2>Questions fréquentes</h2><div id="faqa"></div></div>
   <div class="card"><h2>Lexique</h2><dl id="lex"></dl></div>
 </div></section>
@@ -332,8 +389,85 @@ const quiz=()=>{
 $("qz").addEventListener("click",e=>{const b=e.target.closest("button[data-q]");if(!b)return;st.ans[b.dataset.q]=+b.dataset.j;save();quiz()});
 $("qreset").onclick=()=>{st.ans={};save();quiz()};
 
+
+// ---------- Atelier pratique ----------
+const MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const today=new Date(),pm=(today.getMonth()+11)%12,py=today.getFullYear()-(today.getMonth()===0?1:0);
+const PER=`${MOIS[pm]} ${py}`;
+const PERS=[-2,-1,0,1].map(k=>{const m=(pm+k+12)%12,y=py+Math.floor((pm+k)/12);return `${MOIS[m]} ${y}`});
+const SOC=["Boutique Awa","Quincaillerie Les Palmiers","Atelier Koffi Couture","Imprimerie du Lagon","Restaurant Le Baobab","Garage Étoile"];
+const CLI=["Société Akwaba","M. Yao","Hôtel Ivoire Sud","Mme Bamba","Cabinet N'Guessan","École Les Lauriers","SARL Kanga"];
+const FRN=["Grossiste Abidjan Nord","Fournisseur Sika","Électricité (facture)","Transport Djè","Papeterie Centrale"];
+const EMP=["Aya K.","Mamadou T.","Fatou D.","Jean-Marc A.","Adjoua B.","Ibrahim S."];
+const sim=Object.assign({type:"tva",seed:7,step:0,vals:{},pay:""},st.sim||{});
+const rnd=seed=>{let x=seed%2147483647||1;return(a,b)=>{x=x*16807%2147483647;return a+(x%(b-a+1))}};
+const build=()=>{
+  const r=rnd(sim.seed*97+(sim.type==="its"?13:0)),soc=SOC[r(0,SOC.length-1)];
+  if(sim.type==="tva"){
+    const v=Array.from({length:r(3,5)},(_,i)=>({l:`Facture V-${String(r(10,99))}${i} · ${CLI[r(0,CLI.length-1)]}`,ht:50000*r(4,40)}));
+    const a=Array.from({length:r(2,4)},(_,i)=>({l:FRN[r(0,FRN.length-1)],ht:50000*r(2,30),tva:true}));
+    a[r(0,a.length-1)].tva=false;
+    if(r(0,4)===0)a.push({l:"Gros achat de matériel",ht:50000*r(40,70),tva:true});
+    const ca=v.reduce((t,x)=>t+x.ht,0),ded=a.filter(x=>x.tva).reduce((t,x)=>t+x.ht,0),tc=Math.round(ca*.18),td=Math.round(ded*.18);
+    return{soc,rows:[...v.map(x=>["Vente",x.l,x.ht,""]),...a.map(x=>["Achat",x.l,x.ht,x.tva?"":"Fournisseur sans TVA"])],
+      fields:[["per","Période déclarée","sel",PER,"La TVA se déclare pour le mois écoulé : celui des factures."],["ca","Chiffre d'affaires HT","num",ca,"Additionne toutes les ventes HT, et seulement les ventes."],["tc","TVA collectée (18 % des ventes)","num",tc,"Multiplie le chiffre d'affaires HT par 0,18."],["td","TVA déductible (18 % des achats avec TVA)","num",td,"Ne prends que les achats dont le fournisseur facture la TVA, puis multiplie par 0,18."],["net","TVA à payer","num",Math.max(0,tc-td),"TVA collectée moins TVA déductible. Si le résultat est négatif, mets 0."],["cr","Crédit de TVA à reporter","num",Math.max(0,td-tc),"Si la TVA déductible dépasse la TVA collectée, la différence est un crédit. Sinon, 0."]],
+      due:Math.max(0,tc-td),what:"TVA"};
+  }
+  const e=Array.from({length:r(3,5)},()=>{const b=10000*r(8,90);return{n:EMP[r(0,EMP.length-1)],b,its:Math.round(b*r(0,14)/10000)*100}});
+  const mb=e.reduce((t,x)=>t+x.b,0),ti=e.reduce((t,x)=>t+x.its,0);
+  return{soc,emp:e,fields:[["per","Période déclarée","sel",PER,"On déclare les salaires du mois écoulé."],["nb","Nombre de salariés","num",e.length,"Compte les lignes du livre de paie."],["mb","Masse salariale brute","num",mb,"Additionne tous les salaires bruts."],["ti","Total de l'ITS à reverser","num",ti,"Additionne l'ITS retenu sur chaque salaire : c'est ce que tu reverses à la DGI."]],due:ti,what:"ITS"};
+};
+const num=v=>+String(v||"").replace(/[^\d]/g,"");
+const simDraw=()=>{
+  const X=build();
+  $("tTVA").setAttribute("aria-pressed",sim.type==="tva");$("tITS").setAttribute("aria-pressed",sim.type==="its");
+  [...$("prog").children].forEach((li,i)=>li.className=i<sim.step?"ok":i===sim.step?"on":"");
+  $("dos").innerHTML=`<span class="tag">Entreprise fictive</span><h3 style="margin-top:8px">${esc(X.soc)}</h3><p>${sim.type==="tva"?`Factures de ${esc(PER)}. Régime du réel, TVA à 18 %.`:`Livre de paie de ${esc(PER)}. L'ITS de chaque salarié a déjà été calculé par le logiciel de paie.`}</p>
+   <div class="scroll"><table class="dossier">${sim.type==="tva"
+     ?`<thead><tr><th>Type</th><th>Pièce</th><th class="n">Montant HT</th></tr></thead><tbody>${X.rows.map(([t,l,m,n])=>`<tr><td>${t}</td><td>${esc(l)}${n?` <span class="tag">${n}</span>`:""}</td><td class="n">${fmt(m)}</td></tr>`).join("")}</tbody>`
+     :`<thead><tr><th>Salarié</th><th class="n">Salaire brut</th><th class="n">ITS retenu</th></tr></thead><tbody>${X.emp.map(x=>`<tr><td>${esc(x.n)}</td><td class="n">${fmt(x.b)}</td><td class="n">${fmt(x.its)}</td></tr>`).join("")}</tbody>`}</table></div>
+   <p class="small">Montants en FCFA, inventés pour l'exercice.</p>`;
+  const F=$("frm");
+  if(sim.step<=1){
+    F.innerHTML=`<h3>Formulaire de déclaration ${X.what}</h3><p class="small">Reproduction simplifiée pour s'entraîner, pas le vrai formulaire.</p>
+     ${X.fields.map(([id,lab,t,ans])=>{const v=sim.vals[id]??"",chk=sim.chk,ok=t==="sel"?v===ans:num(v)===ans&&v!=="";return `<div class="fld ${chk?(ok?"good":"bad"):""}"><label for="f_${id}">${esc(lab)}</label><div class="in">${t==="sel"?`<select id="f_${id}" data-f="${id}"><option value="">Choisir…</option>${PERS.map(p=>`<option ${v===p?"selected":""}>${p}</option>`).join("")}</select>`:`<input id="f_${id}" data-f="${id}" inputmode="numeric" autocomplete="off" value="${esc(v)}" placeholder="0">`}<span class="mk" aria-hidden="true">${chk?(ok?"✓":"✗"):""}</span></div>${chk&&!ok?`<div class="hint">${esc(X.fields.find(f=>f[0]===id)[4])}</div>`:""}</div>`}).join("")}
+     <div class="row"><button class="main" id="sChk">Vérifier et valider</button><button id="sSol">Voir la correction</button></div>`;
+    F.querySelectorAll("[data-f]").forEach(el=>el.addEventListener(el.tagName==="SELECT"?"change":"input",e=>{let v=e.target.value;if(el.tagName!=="SELECT"){const d=v.replace(/[^\d]/g,"");v=d?fmt(+d):"";e.target.value=v}sim.vals[el.dataset.f]=v;if(sim.step===0){sim.step=1;[...$("prog").children].forEach((li,i)=>li.className=i<1?"ok":i===1?"on":"")}sSave()}));
+    $("sChk").onclick=()=>{sim.chk=true;const all=X.fields.every(([id,,t,ans])=>t==="sel"?sim.vals[id]===ans:num(sim.vals[id])===ans&&(sim.vals[id]??"")!=="");if(all){sim.step=2;sim.chk=false}sSave();simDraw()};
+    $("sSol").onclick=()=>{X.fields.forEach(([id,,t,ans])=>sim.vals[id]=t==="sel"?ans:fmt(ans));sim.chk=true;sSave();simDraw()};
+  }else if(sim.step===2){
+    F.innerHTML=X.due>0?`<h3>Déclaration validée ✓</h3><p>Montant dû : <b class="num" style="white-space:nowrap">${fmt(X.due)} FCFA</b>. Comment veux-tu payer ?</p>
+      <div class="opts"><button data-p="Télépaiement bancaire">Télépaiement depuis le compte bancaire de l'entreprise</button><button data-p="Mobile money (DGI Mobile)">Mobile money avec DGI Mobile</button><button data-p="later">Payer plus tard</button></div><p class="exp" id="pmsg"></p>`
+     :`<h3>Déclaration validée ✓</h3><p>Rien à payer ce mois-ci : le crédit de TVA est reporté sur le mois suivant. Garde bien l'accusé.</p><div class="row"><button class="main" data-p="Aucun (crédit reporté)">Voir l'accusé</button></div>`;
+    F.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{if(b.dataset.p==="later"){$("pmsg").textContent="Mauvaise idée : payer après l'échéance expose à des pénalités. Choisis un moyen de paiement.";return}sim.pay=b.dataset.p;sim.step=3;sim.ref="SIM-"+String(sim.seed).padStart(4,"0")+"-"+(sim.type==="tva"?"T":"S")+String(X.due%9973).padStart(4,"0");sim.at=new Date().toLocaleString("fr-FR",{dateStyle:"long",timeStyle:"short"});sSave();simDraw()});
+  }else{
+    F.innerHTML=`<div class="receipt"><h3>Accusé de déclaration et de paiement</h3><dl><dt>Entreprise</dt><dd>${esc(X.soc)}</dd><dt>Impôt</dt><dd>${X.what}</dd><dt>Période</dt><dd>${esc(PER)}</dd><dt>Montant</dt><dd>${fmt(X.due)} FCFA</dd><dt>Paiement</dt><dd>${esc(sim.pay)}</dd><dt>Référence</dt><dd>${esc(sim.ref)}</dd><dt>Date</dt><dd>${esc(sim.at)}</dd></dl><p class="small">Document d'entraînement sans aucune valeur. Sur le vrai portail, télécharge et classe chaque accusé.</p></div>
+     <div class="row"><button class="main" id="sAgain">Nouvel exercice</button><button id="sSwap">Essayer l'exercice ${sim.type==="tva"?"ITS":"TVA"}</button></div>`;
+    $("sAgain").onclick=newSim;$("sSwap").onclick=()=>setType(sim.type==="tva"?"its":"tva");
+  }
+};
+const sSave=()=>{st.sim=sim;save()};
+const newSim=()=>{sim.seed=1+Math.floor(Math.random()*99999);sim.step=0;sim.vals={};sim.chk=false;sim.pay="";sSave();simDraw()};
+const setType=t=>{sim.type=t;newSim()};
+$("tTVA").onclick=()=>setType("tva");$("tITS").onclick=()=>setType("its");$("tNew").onclick=newSim;
+
+const calc=()=>{const v=num($("cv").value),d=num($("cd").value),tc=Math.round(v*.18),td=Math.round(d*.18),n=tc-td;
+  $("cout").innerHTML=`<p>TVA collectée ${fmt(tc)} − TVA déductible ${fmt(td)}</p><output>${n>=0?`${fmt(n)} FCFA à payer`:`${fmt(-n)} FCFA de crédit`}</output>`};
+["cv","cd"].forEach(id=>$(id).addEventListener("input",e=>{const d=e.target.value.replace(/[^\d]/g,"");e.target.value=d?fmt(+d):"";calc()}));
+
+const SC=[
+ ["Tu reçois un SMS : « Votre compte e-impôts sera suspendu. Cliquez ici et entrez votre NTD. »",["Je clique vite pour éviter la suspension","J'ignore le lien et je vérifie en tapant moi-même e-impots.gouv.ci","Je réponds au SMS avec mon NTD"],1,"C'est une tentative d'hameçonnage typique. La DGI ne te demande pas ton NTD par SMS."],
+ ["Le 14 du mois, ton compte n'a pas assez d'argent pour payer la TVA du 15.",["Je ne déclare pas ce mois-ci","Je déclare quand même à temps, j'approvisionne le compte au plus vite et j'appelle mon centre des impôts si je ne peux pas payer","J'attends le mois prochain pour tout faire"],1,"Ne pas déclarer aggrave la situation. Déclare à l'heure et cherche une solution pour le paiement."],
+ ["Ton comptable, qui avait accès à l'espace e-impôts, quitte l'entreprise.",["Je ne change rien","Je retire ses accès et je change le mot de passe","Je lui laisse l'accès au cas où"],1,"Les accès doivent suivre les personnes présentes dans l'entreprise."],
+ ["Tu remarques une erreur dans une déclaration déjà validée.",["Je refais une deuxième déclaration pour le même mois","Je contacte mon centre des impôts pour la procédure de correction","Je laisse tomber"],1,"Une déclaration en double crée plus de problèmes. Demande la procédure de correction."]
+];
+st.sc=st.sc||{};
+const scDraw=()=>{$("scn").innerHTML=SC.map(([q,o,ok,ex],n)=>{const a=st.sc[n];return `<div class="sc"><p>${esc(q)}</p><div class="opts">${o.map((t,j)=>`<button data-s="${n}" data-j="${j}" class="${a===undefined?"":j===ok?"ok":j===a?"ko":""}" ${a!==undefined?"disabled":""}>${esc(t)}</button>`).join("")}</div>${a!==undefined?`<p class="exp">${a===ok?"Bon réflexe.":"À éviter."} ${esc(ex)}</p>`:""}</div>`}).join("")+`<button id="scR">Recommencer</button>`;
+  $("scR").onclick=()=>{st.sc={};save();scDraw()}};
+$("scn").addEventListener("click",e=>{const b=e.target.closest("button[data-s]");if(!b)return;st.sc[b.dataset.s]=+b.dataset.j;save();scDraw()});
+
 const render=()=>{save();draw();lesson();meter()};
-render();quiz();regime();
+render();quiz();regime();simDraw();calc();scDraw();
 }
 </script>
 </body>
