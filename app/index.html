@@ -4,161 +4,280 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apprendre e-impôts CI</title>
+<meta name="description" content="Guide d'apprentissage non officiel pour utiliser le portail e-impôts de la DGI de Côte d'Ivoire : adhésion, déclaration, paiement, DGI Mobile, régimes, calendrier, quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday learning, warm and clear
-   IDEA a driving-school route map: six stations from "préparer" to "suivre", ticked off as you learn
+   IDEA a driving-school route map: eight stations from "préparer" to "suivre", ticked off as you learn
    PICTURE the route drawn large, a token on the current station, finished stations in green
    COLOUR white ground, deep Ivorian green band, orange accent for "where you are"
    TYPE Outfit + Source Sans 3
-   LAYOUT laptop: title band over full-width route, lesson card and side panel below; phone: route goes vertical, lesson stacks */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1712);--ink:light-dark(#13201a,#e9f2ec);--soft:light-dark(#5b6b62,#9fb3a7);--green:#00864f;--band:light-dark(#00703f,#0a3a24);--orange:#f77f00;--panel:light-dark(#f1f7f3,#15241c);--line:light-dark(#d4e3da,#2a3e33)}
+   LAYOUT laptop: title band over full-width route, lesson + side panel, then reference sections; phone: vertical route, everything stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1712);--ink:light-dark(#13201a,#e9f2ec);--soft:light-dark(#53635a,#a3b7ab);--green:#00864f;--band:light-dark(#00703f,#0a3a24);--orange:#f77f00;--panel:light-dark(#f1f7f3,#15241c);--line:light-dark(#d4e3da,#2a3e33);--link:light-dark(#00703f,#5fd39b)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:20px}
+html{scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
-.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:.4em}
+h3{font-size:22px;margin-bottom:10px}
+p{margin:.5em 0}
+a{color:var(--link)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-header{background:var(--band);color:#fff}
-header h1{font-size:clamp(32px,5vw,48px)}
-header p{margin:.5em 0 0;max-width:62ch;color:#d9efe2}
+header{background:var(--band);color:#fff;padding-bottom:12px}
+header h1{font-size:clamp(32px,5vw,50px)}
+header p{max-width:64ch;color:#d9efe2}
 .meter{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
 .meter .bar{flex:1 1 220px;max-width:420px;height:10px;border-radius:6px;background:#ffffff33;overflow:hidden}
 .meter .bar i{display:block;height:100%;background:var(--orange);transition:width .4s}
 .meter b{white-space:nowrap}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;overflow-x:auto;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px);scrollbar-width:thin}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;padding:10px 12px;border-radius:8px;white-space:nowrap}
+nav a:hover{background:var(--panel)}
 .route{background:var(--band);padding-top:0}
-.fig{position:relative;height:230px}
+.fig{position:relative;height:240px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .fig svg text{font:600 15px "Source Sans 3",sans-serif;fill:#fff}
 .fig svg .st{cursor:pointer}
 .fig svg .st:focus{outline:none}
-.fig svg .st:focus circle.ring{stroke:#fff;stroke-width:3}
-@media(max-width:600px){.fig{height:360px}}
-main .grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:start}
-@media(max-width:820px){main .grid{grid-template-columns:minmax(0,1fr)}}
+.fig svg .st:focus circle.ring{stroke:#ffd29e;stroke-width:4}
+@media(max-width:520px){.fig{height:470px}}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:start}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}
+@media(max-width:820px){.grid,.two{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px)}
+.alt{background:var(--panel)}
+.alt .card{background:var(--bg)}
 .kicker{color:var(--orange);font-weight:600}
-.card h2{font-size:clamp(28px,3.6vw,38px);margin:.15em 0 .4em}
 .steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
 .steps li{counter-increment:s;position:relative;padding:0 0 14px 48px}
 .steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:700 15px Outfit,sans-serif}
 .warn{border-left:4px solid var(--orange);background:color-mix(in srgb,var(--orange) 12%,transparent);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px}
-button,.btn{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--green);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--green);background:transparent;color:var(--ink);cursor:pointer}
 button.main{background:var(--green);color:#fff}
-button:hover,.btn:hover{background:color-mix(in srgb,var(--green) 18%,transparent)}
+button:hover{background:color-mix(in srgb,var(--green) 18%,transparent)}
 button.main:hover{background:#006b3f}
-button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-a{color:var(--green)}
-:root[data-theme=dark] a{color:#5fd39b}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) a{color:#5fd39b}}
-aside h3{font-size:22px;margin-bottom:10px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .check label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--green)}
 dl{margin:0}
-dt{font-weight:600;margin-top:10px}
+dt{font-weight:600;margin-top:12px}
 dd{margin:0;color:var(--soft)}
-.quiz h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:6px}
+.form{display:grid;gap:14px}
+.form label{font-weight:600;display:grid;gap:6px}
+.form input[type=text],.form select{font:16px "Source Sans 3",sans-serif;min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.form .tick{display:flex;gap:10px;align-items:center;font-weight:400}
+.form .tick input{width:22px;height:22px;accent-color:var(--green)}
+.res{border-radius:14px;background:var(--band);color:#fff;padding:clamp(18px,3vw,32px)}
+.res .big{font:700 clamp(30px,4.4vw,46px)/1.05 Outfit,sans-serif;margin:.2em 0}
+.res .num{font:700 clamp(26px,3.6vw,36px) Outfit,sans-serif;white-space:nowrap;color:#ffd29e}
+.res p{color:#e3f3ea}
+.res a{color:#fff}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft)}
+td.n{white-space:nowrap;font-weight:600}
+.scroll{overflow-x:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.cards .card h3{font-size:19px}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+details p{color:var(--soft);margin:0 0 12px}
 .q{margin:20px 0;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.q p{font-weight:600;margin:0 0 10px}
+.q>p{font-weight:600;margin:0 0 10px}
 .opts{display:grid;gap:8px}
-.opts button{justify-content:flex-start;text-align:left;border-color:var(--line);padding:10px 14px;height:auto;font-weight:400}
+.opts button{text-align:left;border-color:var(--line);padding:10px 14px;font-weight:400}
 .opts button.ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 18%,transparent)}
 .opts button.ko{border-color:#c0392b;background:color-mix(in srgb,#c0392b 14%,transparent)}
-.exp{margin:8px 0 0;color:var(--soft)}
-.score{font:700 clamp(28px,4vw,40px) Outfit,sans-serif;color:var(--green)}
+.exp{color:var(--soft)}
+.score{font:700 clamp(26px,4vw,38px) Outfit,sans-serif;color:var(--green);white-space:nowrap}
 footer{color:var(--soft);font-size:15px;border-top:1px solid var(--line)}
-footer ul{padding-left:18px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+footer ul{padding-left:18px;columns:2 280px}
+.small{font-size:15px;color:var(--soft)}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:600;flex:none;max-width:45%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap">
   <h1>Apprendre à utiliser e-impôts</h1>
-  <p>Le parcours complet pour déclarer et payer les impôts de ton entreprise en ligne sur le portail de la DGI de Côte d'Ivoire, en six étapes. Clique sur une étape de la route.</p>
-  <div class="meter"><div class="bar"><i id="pbar"></i></div><b id="ptxt">0 / 6 étapes</b></div>
+  <p>Le parcours complet pour déclarer et payer les impôts de ton entreprise en ligne sur le portail de la DGI de Côte d'Ivoire : huit étapes, ton régime fiscal, le calendrier, DGI Mobile et un quiz. Clique sur une étape de la route.</p>
+  <div class="meter"><div class="bar"><i id="pbar"></i></div><b id="ptxt">0 / 8 étapes</b></div>
 </div></header>
-<section class="band route"><div class="wrap"><div class="fig" id="fig"><svg id="map" role="img" aria-label="Route des six étapes"></svg></div></div></section>
+<section class="band route"><div class="wrap"><div class="fig"><svg id="map" role="img" aria-label="Route des huit étapes"></svg></div></div></section>
 
-<main class="band"><div class="wrap grid">
+<nav aria-label="Sections"><div class="scroll">
+  <a href="#parcours">Parcours</a><a href="#regime">Mon régime</a><a href="#calendrier">Calendrier et taux</a><a href="#mobile">DGI Mobile</a><a href="#erreurs">Erreurs à éviter</a><a href="#faq">Questions et lexique</a><a href="#quiz">Quiz</a><a href="#sources">Sources</a>
+</div></nav>
+
+<main>
+<section class="band" id="parcours"><div class="wrap grid">
   <article class="card" id="lesson" aria-live="polite"></article>
   <aside>
     <div class="card check">
       <h3>Avant de commencer</h3>
       <div id="prep"></div>
     </div>
-    <div class="card" style="margin-top:20px">
-      <h3>Lexique</h3>
-      <dl id="lex"></dl>
-    </div>
   </aside>
-</div></main>
-
-<section class="band quiz"><div class="wrap card">
-  <h2>Teste-toi</h2>
-  <p>Six questions pour vérifier que tu as retenu l'essentiel. <span class="score" id="score"></span></p>
-  <div id="quiz"></div>
-  <button id="qreset">Recommencer le quiz</button>
 </div></section>
 
-<footer class="band"><div class="wrap">
-  <p><b>Guide d'apprentissage non officiel</b>, rédigé à partir des guides publics de la DGI (2016-2017). L'interface et les règles ont pu changer : vérifie toujours sur le site officiel <a href="https://www.e-impots.gouv.ci">e-impots.gouv.ci</a> ou auprès de ton centre des impôts.</p>
-  <p>Guides officiels en PDF :</p>
+<section class="band alt" id="regime"><div class="wrap">
+  <h2>Quel est le régime de mon entreprise ?</h2>
+  <p>Ton régime fiscal dépend surtout de ton chiffre d'affaires annuel TTC. Il décide de ce que tu paies et de la façon dont tu déclares.</p>
+  <div class="two" style="margin-top:18px">
+    <div class="card form">
+      <label for="ca">Chiffre d'affaires annuel TTC (FCFA)
+        <input type="text" id="ca" inputmode="numeric" autocomplete="off" value="35 000 000">
+      </label>
+      <label for="act">Activité principale
+        <select id="act"><option value="c">Commerce (vente de marchandises)</option><option value="s">Prestations de services</option></select>
+      </label>
+      <label class="tick" for="cga"><input type="checkbox" id="cga"> Ma comptabilité est tenue par un expert-comptable ou un centre de gestion agréé</label>
+      <p class="small">Exemple pré-rempli : une boutique qui fait 35 millions par an. Change les chiffres.</p>
+    </div>
+    <div class="res" id="res" aria-live="polite"></div>
+  </div>
+  <p class="small" style="margin-top:14px">Seuils et taux d'après l'annexe fiscale 2022 (régime de l'entreprenant et des microentreprises). Ils peuvent avoir changé depuis : c'est une estimation pour apprendre, pas un calcul officiel.</p>
+</div></section>
+
+<section class="band" id="calendrier"><div class="wrap two">
+  <div>
+    <h2>Ce qui revient chaque mois</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Obligation</th><th>Qui</th><th>Quand</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Obligation">Déclaration et paiement de la TVA</td><td data-l="Qui">Entreprises au régime du réel</td><td data-l="Quand">Chaque mois, pour le mois précédent</td></tr>
+        <tr><td data-l="Obligation">Déclaration de l'ITS (salaires versés)</td><td data-l="Qui">Tout employeur</td><td data-l="Quand">Chaque mois, pour le mois précédent</td></tr>
+        <tr><td data-l="Obligation">Reversement des retenues à la source</td><td data-l="Qui">Entreprises qui en prélèvent</td><td data-l="Quand">Chaque mois</td></tr>
+        <tr><td data-l="Obligation">Déclaration annuelle des résultats (BIC) et états financiers</td><td data-l="Qui">Entreprises au réel</td><td data-l="Quand">Une fois par an, après la clôture de l'exercice</td></tr>
+      </tbody>
+    </table></div>
+    <div class="warn"><b>Le jour exact compte.</b> Le calendrier de la DGI fixe le 15 du mois pour le régime du réel. Certaines grandes et moyennes entreprises ont des dates différentes selon leur activité (10, 15 ou 20 du mois). Vérifie sur le <a href="https://www.dgi.gouv.ci/assets/documents/CALENDRIER.pdf">calendrier officiel des obligations fiscales</a>.</div>
+  </div>
+  <div>
+    <h2>Les taux à connaître</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Impôt</th><th>Taux</th></tr></thead>
+      <tbody>
+        <tr><td>TVA, taux normal</td><td class="n">18 %</td></tr>
+        <tr><td>Impôt sur les bénéfices (BIC / IS)</td><td class="n">25 %</td></tr>
+        <tr><td>BIC des télécoms et TIC</td><td class="n">30 %</td></tr>
+        <tr><td>Taxe d'État de l'entreprenant, commerce</td><td class="n">4 % du CA</td></tr>
+        <tr><td>Taxe d'État de l'entreprenant, services</td><td class="n">5 % du CA</td></tr>
+        <tr><td>Impôt des microentreprises</td><td class="n">6 % du CA</td></tr>
+        <tr><td>Microentreprises avec expert-comptable ou CGA</td><td class="n">4 % du CA</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>ITS :</b> depuis le 1er janvier 2024, l'ancien trio IS, CN et IGR sur les salaires est remplacé par un impôt unique avec un barème progressif, diminué de la réduction pour charges de famille (RICF). Ton logiciel de paie ou ton comptable applique ce barème.</p>
+  </div>
+</div></section>
+
+<section class="band alt" id="mobile"><div class="wrap two">
+  <div>
+    <h2>Payer avec DGI Mobile</h2>
+    <p>DGI Mobile est l'application de la DGI pour payer certains impôts par mobile money, sans passer par la banque. La DGI la recommande notamment pour les petits contribuables et l'impôt foncier.</p>
+    <ol class="steps">
+      <li>Télécharge l'application <b>DGI Mobile</b> depuis la boutique officielle de ton téléphone. Vérifie que l'éditeur est bien la DGI.</li>
+      <li>Saisis ton identifiant de contribuable ou la référence de l'avis d'imposition.</li>
+      <li>Vérifie le montant affiché et l'impôt concerné.</li>
+      <li>Choisis ton opérateur mobile money et valide avec ton code secret, sur ton téléphone uniquement.</li>
+      <li>Garde le reçu (SMS et capture d'écran) jusqu'à ce que le paiement apparaisse dans ton compte.</li>
+    </ol>
+  </div>
+  <div class="cards">
+    <div class="card"><h3>e-impôts (site web)</h3><p>Pour les entreprises au réel : déclarer, payer par télépaiement bancaire, consulter l'historique. Obligatoire pour les entreprises suivies à la DGE et dans les centres des moyennes entreprises.</p></div>
+    <div class="card"><h3>DGI Mobile (application)</h3><p>Pour payer rapidement par mobile money, surtout les petits impôts : régime de l'entreprenant, foncier. Pratique si tu n'as pas de compte bancaire professionnel.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="erreurs"><div class="wrap">
+  <h2>Les erreurs à éviter</h2>
+  <div class="cards" id="errs"></div>
+</div></section>
+
+<section class="band alt" id="faq"><div class="wrap two">
+  <div><h2>Questions fréquentes</h2><div id="faqa"></div></div>
+  <div class="card"><h2>Lexique</h2><dl id="lex"></dl></div>
+</div></section>
+
+<section class="band" id="quiz"><div class="wrap card">
+  <h2>Teste-toi</h2>
+  <p>Dix questions pour vérifier que tu as retenu l'essentiel. <span class="score" id="score"></span></p>
+  <div id="qz"></div>
+  <button id="qreset">Recommencer le quiz</button>
+</div></section>
+</main>
+
+<footer class="band" id="sources"><div class="wrap">
+  <p><b>Guide d'apprentissage non officiel</b>, sans lien avec la DGI. Il a été rédigé à partir des guides publics de la DGI et de textes fiscaux publiés. L'interface du portail et les règles peuvent changer : vérifie toujours sur <a href="https://www.e-impots.gouv.ci">e-impots.gouv.ci</a>, sur <a href="https://www.dgi.gouv.ci">dgi.gouv.ci</a> ou auprès de ton centre des impôts. Ce site ne demande et n'enregistre aucun identifiant ; ta progression reste dans ton navigateur.</p>
+  <p>Documents officiels :</p>
   <ul>
-    <li><a href="https://www.e-impots.gouv.ci/guide/presentation-portail.pdf">Présentation du portail</a></li>
+    <li><a href="https://www.e-impots.gouv.ci/guide/presentation-portail.pdf">Présentation du portail e-impôts</a></li>
     <li><a href="https://www.e-impots.gouv.ci/guide/adhesion-e-impots.pdf">Adhésion à e-impôts</a></li>
-    <li><a href="https://www.e-impots.gouv.ci/guide/connexion-e-impots.pdf">Connexion</a></li>
-    <li><a href="https://e-impots.gouv.ci/guide/guide-utilisateur.pdf">Guide utilisateur</a> et <a href="https://e-impots.gouv.ci/guide/guide-utilisateur-connecte.pdf">guide de l'utilisateur connecté</a></li>
+    <li><a href="https://www.e-impots.gouv.ci/guide/connexion-e-impots.pdf">Connexion à e-impôts</a></li>
+    <li><a href="https://e-impots.gouv.ci/guide/guide-utilisateur.pdf">Guide utilisateur</a></li>
+    <li><a href="https://e-impots.gouv.ci/guide/guide-utilisateur-connecte.pdf">Guide de l'utilisateur connecté</a></li>
+    <li><a href="https://www.dgi.gouv.ci/assets/documents/CALENDRIER.pdf">Calendrier des obligations fiscales (DGI)</a></li>
+    <li><a href="https://www.dgi.gouv.ci/assets/documents/LE%20SYSTEME%20FISCAL%20IVOIRIEN.pdf">Le système fiscal ivoirien (DGI)</a></li>
+    <li><a href="https://budget.gouv.ci/doc/loi/An2022.pdf">Annexe fiscale 2022</a></li>
+    <li><a href="https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/e-finance/423/18">Attestation de régularité fiscale (servicepublic.gouv.ci)</a></li>
   </ul>
 </div></footer>
 
 <script>
 {
 const L=[
- {t:"Préparer",h:"Rassembler ce qu'il faut",i:"Avant de t'inscrire, ton entreprise doit déjà être connue des impôts. Sans NCC, l'inscription est impossible.",s:["Vérifie que l'entreprise a son NCC (Numéro de Compte Contribuable). Il est obtenu avec la DFE (Déclaration Fiscale d'Existence) auprès de la DGI.","Rassemble les documents de l'entreprise et du responsable demandés dans le guide d'adhésion.","Choisis le responsable de l'espace entreprise : la personne qui gérera le compte et les accès.","Prépare une adresse e-mail et un numéro de téléphone que tu consultes réellement."],w:"Si tu n'as pas de NCC, commence par la DFE auprès de ton centre des impôts.",l:["Guide de présentation","https://www.e-impots.gouv.ci/guide/presentation-portail.pdf"]},
- {t:"Adhérer",h:"Créer l'espace entreprise",i:"L'adhésion se fait en ligne et prend environ dix minutes.",s:["Ouvre le site officiel e-impots.gouv.ci et choisis l'adhésion.","Saisis le NCC de l'entreprise.","Renseigne les informations de l'entreprise et du responsable.","Vérifie tout, puis valide la demande.","Récupère tes identifiants, dont le NTD (Numéro de Télédéclarant)."],w:"Le NTD est propre à ton entreprise. Ne le partage jamais et note-le dans un endroit sûr.",l:["Guide d'adhésion","https://www.e-impots.gouv.ci/guide/adhesion-e-impots.pdf"]},
- {t:"Se connecter",h:"Entrer dans son espace",i:"Une fois inscrit, tu te connectes à l'espace entreprise avec tes identifiants.",s:["Tape toi-même l'adresse e-impots.gouv.ci plutôt que de suivre un lien reçu par message.","Entre ton NTD et ton mot de passe.","Découvre le tableau de bord : déclarations, paiements, historique, comptes de paiement."],w:"NTD perdu ? Contacte le Centre de Télé-services de la DGI. Méfie-toi des messages qui te demandent tes identifiants : c'est souvent une arnaque.",l:["Guide de connexion","https://www.e-impots.gouv.ci/guide/connexion-e-impots.pdf"]},
- {t:"Déclarer",h:"Faire une déclaration",i:"Chaque impôt (TVA, ITS sur les salaires, impôt sur les bénéfices…) a son formulaire et sa période.",s:["Dans ton espace, choisis l'impôt à déclarer.","Sélectionne la période concernée (le mois, le trimestre ou l'année).","Remplis le formulaire à partir de ta comptabilité.","Relis les montants calculés, puis valide.","Enregistre ou télécharge l'accusé de déclaration."],w:"Les échéances dépendent de ton régime (réel normal, réel simplifié…). Vérifie ton calendrier fiscal pour ne pas payer de pénalités.",l:["Guide utilisateur connecté","https://e-impots.gouv.ci/guide/guide-utilisateur-connecte.pdf"]},
- {t:"Payer",h:"Régler ses impôts",i:"Le portail permet de payer en ligne les impôts déclarés ou enrôlés.",s:["Enregistre un compte de paiement (compte bancaire de l'entreprise) dans ton espace.","Choisis la déclaration ou l'impôt à payer.","Lance le télépaiement et confirme.","Autre option : paie par mobile money avec l'application DGI Mobile, créée avec les opérateurs téléphoniques.","Garde la preuve de paiement."],w:"Assure-toi que le compte est assez approvisionné avant l'échéance : un paiement rejeté peut entraîner un retard.",l:["Guide utilisateur","https://e-impots.gouv.ci/guide/guide-utilisateur.pdf"]},
- {t:"Suivre",h:"Garder le contrôle",i:"L'historique te montre tout ce qui a été déclaré et payé.",s:["Consulte l'historique des déclarations et des paiements.","Télécharge et classe tes justificatifs, mois par mois.","Vérifie régulièrement les accès : qui, dans l'entreprise, utilise l'espace.","Pose tes questions au Centre de Télé-services ou à ton centre des impôts en cas de doute."],w:"Un bon classement des justificatifs t'aide beaucoup en cas de contrôle fiscal.",l:["Guide utilisateur","https://e-impots.gouv.ci/guide/guide-utilisateur.pdf"]}
+ {t:"Préparer",h:"Obtenir son NCC et rassembler le dossier",i:"Avant toute chose, ton entreprise doit être immatriculée aux impôts. Sans NCC, l'inscription sur e-impôts est impossible.",s:["Fais la DFE (Déclaration Fiscale d'Existence) auprès de ton centre des impôts ou lors de la création de l'entreprise. Elle te donne le NCC (Numéro de Compte Contribuable).","Note ton régime fiscal et ton centre de rattachement : ils figurent sur tes documents fiscaux.","Rassemble les documents de l'entreprise et du responsable demandés dans le guide d'adhésion.","Choisis le responsable de l'espace entreprise : la personne qui gérera le compte et les accès.","Prépare une adresse e-mail et un numéro de téléphone que tu consultes réellement."],w:"Si tu n'as pas encore de NCC, commence par la DFE. Tout le reste en dépend.",l:["Présentation du portail","https://www.e-impots.gouv.ci/guide/presentation-portail.pdf"]},
+ {t:"Adhérer",h:"Créer l'espace entreprise",i:"L'adhésion se fait en ligne et prend environ dix minutes si ton dossier est prêt.",s:["Tape toi-même l'adresse e-impots.gouv.ci dans ton navigateur et choisis l'adhésion.","Saisis le NCC de l'entreprise.","Renseigne les informations de l'entreprise et du responsable de l'espace.","Relis tout, puis valide la demande.","Récupère tes identifiants, dont le NTD (Numéro de Télédéclarant)."],w:"Le NTD est propre à ton entreprise. Ne le partage jamais et range-le dans un endroit sûr.",l:["Guide d'adhésion","https://www.e-impots.gouv.ci/guide/adhesion-e-impots.pdf"]},
+ {t:"Connexion",h:"Entrer dans son espace",i:"Une fois inscrit, tu te connectes à ton espace entreprise avec tes identifiants.",s:["Ouvre e-impots.gouv.ci en tapant l'adresse, sans passer par un lien reçu par message.","Entre ton NTD et ton mot de passe.","Repère les rubriques du tableau de bord : déclarations, paiements, historique, comptes de paiement.","Déconnecte-toi toujours après usage, surtout sur un ordinateur partagé."],w:"NTD perdu ? Contacte le Centre de Télé-services de la DGI. Un message qui te demande tes identifiants est presque toujours une arnaque.",l:["Guide de connexion","https://www.e-impots.gouv.ci/guide/connexion-e-impots.pdf"]},
+ {t:"TVA",h:"Déclarer la TVA du mois",i:"Au régime du réel, la TVA se déclare chaque mois : tu reverses la TVA facturée à tes clients, moins la TVA payée sur tes achats.",s:["Prépare le total de la TVA collectée (sur tes ventes) et de la TVA déductible (sur tes achats), à partir de tes factures.","Dans ton espace, ouvre la déclaration de TVA et choisis le mois concerné.","Saisis les montants. Le formulaire calcule la TVA à payer, ou un crédit de TVA si tu as plus de déductible que de collectée.","Relis, valide et télécharge l'accusé de déclaration.","Passe au paiement s'il y a un montant dû."],w:"Même un mois sans activité, la déclaration est en général attendue (déclaration « néant »). Ne la saute pas.",l:["Guide de l'utilisateur connecté","https://e-impots.gouv.ci/guide/guide-utilisateur-connecte.pdf"]},
+ {t:"ITS",h:"Déclarer les salaires (ITS)",i:"Si tu as des salariés, tu retiens l'ITS sur leurs salaires et tu le reverses chaque mois.",s:["Calcule l'ITS de chaque salarié avec le barème progressif en vigueur, puis applique la réduction pour charges de famille (RICF).","Fais le total des retenues du mois.","Dans ton espace, ouvre la déclaration ITS et choisis le mois.","Saisis les montants, valide, télécharge l'accusé.","Paie le montant retenu."],w:"Depuis 2024, il n'y a plus d'IS, de CN et d'IGR séparés sur les salaires : un seul ITS. Mets à jour ton outil de paie.",l:["Guide de l'utilisateur connecté","https://e-impots.gouv.ci/guide/guide-utilisateur-connecte.pdf"]},
+ {t:"Payer",h:"Payer en ligne par la banque",i:"Le portail permet de payer en ligne les impôts déclarés ou enrôlés, depuis le compte bancaire de l'entreprise.",s:["Dans la rubrique des comptes de paiement, enregistre le compte bancaire de l'entreprise.","Choisis la déclaration ou l'impôt à payer.","Lance le télépaiement et confirme.","Garde la preuve de paiement avec l'accusé de déclaration."],w:"Approvisionne le compte avant l'échéance : un paiement rejeté compte comme un retard et peut entraîner des pénalités.",l:["Guide utilisateur","https://e-impots.gouv.ci/guide/guide-utilisateur.pdf"]},
+ {t:"Mobile",h:"Payer avec DGI Mobile",i:"Pour les petits contribuables et certains impôts (régime de l'entreprenant, foncier), l'application DGI Mobile permet de payer par mobile money.",s:["Installe DGI Mobile depuis la boutique officielle de ton téléphone.","Entre ton identifiant ou la référence de ton avis d'imposition.","Vérifie l'impôt et le montant.","Choisis ton opérateur mobile money et valide sur ton téléphone.","Garde le reçu."],w:"Ne donne jamais ton code mobile money à quelqu'un qui « paie pour toi ». Fais l'opération toi-même.",l:["Voir la section DGI Mobile","#mobile"]},
+ {t:"Suivre",h:"Suivre et prouver qu'on est en règle",i:"L'historique montre tout ce que tu as déclaré et payé. C'est ta preuve en cas de contrôle.",s:["Consulte l'historique des déclarations et des paiements chaque mois.","Télécharge et classe tes accusés et reçus, mois par mois.","Pour un marché ou une formalité, demande l'attestation de régularité fiscale à ton service des impôts de rattachement (délai annoncé : environ trois jours).","Vérifie qui, dans l'entreprise, a accès à l'espace, et retire les accès des personnes parties."],w:"L'attestation de régularité fiscale suppose que toutes tes déclarations et paiements de l'année précédente sont à jour.",l:["Attestation de régularité fiscale","https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/e-finance/423/18"]}
 ];
-const PREP=["J'ai le NCC de l'entreprise","Je sais qui est le responsable de l'espace","J'ai les documents de l'entreprise à portée de main","J'ai un e-mail et un téléphone actifs","Je connais le régime fiscal de l'entreprise"];
-const LEX=[["NCC","Numéro de Compte Contribuable, l'identifiant fiscal de l'entreprise."],["DFE","Déclaration Fiscale d'Existence, la démarche qui donne le NCC."],["NTD","Numéro de Télédéclarant, l'identifiant de connexion à e-impôts. Confidentiel."],["DGI","Direction Générale des Impôts."],["DGE / CME","Direction des Grandes Entreprises et Centres des Moyennes Entreprises. Le portail y est obligatoire depuis 2018."],["TVA","Taxe sur la Valeur Ajoutée."],["ITS","Impôts sur les Traitements et Salaires, liés aux salaires versés."],["RNI / RSI","Régime du réel Normal / réel Simplifié d'Imposition."]];
+const PREP=["J'ai le NCC de l'entreprise","Je connais mon régime fiscal","Je sais qui est le responsable de l'espace","J'ai les documents de l'entreprise à portée de main","J'ai un e-mail et un téléphone actifs","J'ai un compte bancaire ou mobile money pour payer"];
+const LEX=[["NCC","Numéro de Compte Contribuable, l'identifiant fiscal de l'entreprise."],["DFE","Déclaration Fiscale d'Existence, la démarche qui donne le NCC."],["NTD","Numéro de Télédéclarant, l'identifiant de connexion à e-impôts. Confidentiel."],["DGI","Direction Générale des Impôts."],["DGE / CME","Direction des Grandes Entreprises et Centres des Moyennes Entreprises. e-impôts y est obligatoire depuis 2018."],["TVA","Taxe sur la Valeur Ajoutée, 18 % en taux normal."],["ITS","Impôt sur les Traitements et Salaires, retenu sur les salaires."],["RICF","Réduction d'Impôt pour Charges de Famille, déduite de l'ITS."],["BIC","Bénéfices Industriels et Commerciaux : l'impôt sur les bénéfices."],["RNI / RSI","Régime du réel Normal / réel Simplifié d'Imposition."],["CGA","Centre de Gestion Agréé, qui tient la comptabilité des petites entreprises."]];
+const ERR=[["Partager son NTD","Le NTD donne accès à tout ton espace fiscal. Ne l'envoie à personne par message."],["Suivre un lien reçu par SMS ou WhatsApp","Tape toujours e-impots.gouv.ci toi-même. Les faux sites copient le vrai."],["Oublier une déclaration néant","Un mois sans chiffre d'affaires se déclare quand même au régime du réel."],["Payer à la dernière minute","Un compte vide ou un réseau en panne le jour J, et c'est la pénalité. Vise quelques jours d'avance."],["Ne pas garder les accusés","Sans accusé ni reçu, difficile de prouver ta bonne foi en cas de contrôle."],["Se tromper de période","Vérifie le mois choisi avant de valider : une déclaration sur la mauvaise période doit être corrigée."]];
+const FAQ=[["Je suis un particulier, e-impôts est pour moi ?","Le portail vise d'abord les entreprises. Pour un impôt de particulier comme le foncier, regarde plutôt DGI Mobile ou ton centre des impôts."],["Mon entreprise est petite, suis-je obligé d'utiliser e-impôts ?","L'obligation date de 2018 pour les entreprises de la DGE et des centres des moyennes entreprises. Les autres entreprises au réel peuvent l'utiliser, et la DGI encourage tout le monde au paiement électronique."],["Combien coûte l'inscription ?","L'adhésion au portail se fait en ligne. Méfie-toi de toute personne qui te demande de l'argent pour t'inscrire."],["J'ai perdu mon NTD ou mon mot de passe.","Contacte le Centre de Télé-services de la DGI. Ne recrée pas un second compte."],["J'ai fait une erreur dans une déclaration validée.","Ne refais pas une déclaration en double. Contacte ton centre des impôts pour la procédure de correction."],["Qui peut se connecter pour l'entreprise ?","Le responsable désigné à l'adhésion. Ton comptable peut t'aider, mais garde la maîtrise des accès."],["Comment savoir si je suis à jour ?","L'historique de ton espace liste déclarations et paiements. Pour une preuve officielle, demande une attestation de régularité fiscale."],["Où trouver les dates exactes ?","Dans le calendrier des obligations fiscales publié par la DGI sur dgi.gouv.ci."]];
 const Q=[
- ["Sans quel numéro est-il impossible de s'inscrire sur e-impôts ?",["Le NTD","Le NCC","Le numéro de téléphone"],1,"Le NCC est demandé pour l'adhésion. Le NTD est attribué ensuite."],
+ ["Sans quel numéro est-il impossible de s'inscrire sur e-impôts ?",["Le NTD","Le NCC","Le numéro de téléphone"],1,"Le NCC est demandé à l'adhésion. Le NTD est attribué ensuite."],
+ ["Quelle démarche donne le NCC ?",["La DFE","Le quiz","L'attestation de régularité"],0,"La Déclaration Fiscale d'Existence immatricule l'entreprise et donne le NCC."],
  ["Qu'est-ce que le NTD ?",["Le numéro de télédéclarant, à garder secret","Un numéro de facture","Le numéro du centre des impôts"],0,"C'est ton identifiant de connexion : ne le partage pas."],
- ["Combien de temps prend environ l'adhésion en ligne ?",["10 minutes","2 jours","1 mois"],0,"Le formulaire se remplit en une dizaine de minutes si tu as tout préparé."],
- ["Tu as perdu ton NTD. Que fais-tu ?",["Je recrée un compte","Je contacte le Centre de Télé-services de la DGI","Je le demande par SMS à un inconnu"],1,"Le Centre de Télé-services de la DGI t'aide à le récupérer."],
- ["Depuis 2018, pour qui le portail est-il obligatoire ?",["Seulement les particuliers","Les grandes et moyennes entreprises (DGE, CME)","Personne"],1,"L'obligation vise d'abord les entreprises suivies à la DGE et dans les CME."],
- ["Comment peut-on payer ses impôts en ligne ?",["Par télépaiement ou via DGI Mobile","Uniquement en espèces","Par courrier"],0,"Télépaiement depuis un compte enregistré, ou mobile money avec DGI Mobile."]
+ ["Tu as perdu ton NTD. Que fais-tu ?",["Je crée un deuxième compte","Je contacte le Centre de Télé-services de la DGI","Je le demande à un inconnu sur WhatsApp"],1,"Le Centre de Télé-services de la DGI t'aide à le récupérer."],
+ ["Quel est le taux normal de TVA ?",["9 %","18 %","25 %"],1,"18 %. 25 % est le taux de l'impôt sur les bénéfices."],
+ ["Tous les combien déclare-t-on la TVA au régime du réel ?",["Chaque mois","Chaque année","Jamais"],0,"La TVA se déclare chaque mois pour le mois précédent."],
+ ["Un mois sans aucune vente au réel, que fais-tu ?",["Rien","Une déclaration néant","Je paie le double le mois suivant"],1,"La déclaration reste attendue, même à zéro."],
+ ["Depuis 2024, l'IS, la CN et l'IGR sur les salaires sont…",["Remplacés par un ITS unique","Doublés","Payés par les salariés eux-mêmes"],0,"L'ordonnance de 2023 les a fusionnés en un seul ITS à barème progressif."],
+ ["Ton CA est de 120 millions FCFA. Ton régime probable ?",["Entreprenant","Microentreprises","Aucun impôt"],1,"Entre 50 et 200 millions de CA TTC : régime des microentreprises."],
+ ["Comment payer un petit impôt par mobile money ?",["Avec DGI Mobile","Par courrier","En donnant son code à un agent"],0,"DGI Mobile permet de payer par mobile money, en validant toi-même."]
 ];
-const KEY="eimpot-learn-v1";
-let st={done:[],cur:0,prep:[],ans:{}};
+const KEY="eimpot-learn-v2";
+let st={done:[],cur:0,prep:[],ans:{},ca:"35 000 000",act:"c",cga:false};
 try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Math.round(n).toLocaleString("fr-FR").replace(/ | /g," ");
 
 const svg=$("map");
 const draw=()=>{
   const W=svg.clientWidth,H=svg.clientHeight,n=L.length,vert=W<520;
-  const pts=L.map((_,i)=>vert?[46,40+i*(H-80)/(n-1)]:[50+i*(W-100)/(n-1),i%2?H*.36:H*.56]);
+  if(!W||!H)return;
+  const pts=L.map((_,i)=>vert?[46,32+i*(H-64)/(n-1)]:[46+i*(W-92)/(n-1),i%2?H*.38:H*.56]);
   let d=`M${pts[0][0]} ${pts[0][1]}`;
   for(let i=1;i<n;i++){const [a,b]=pts[i-1],[c,e]=pts[i];d+=vert?` L${c} ${e}`:` C${(a+c)/2} ${b},${(a+c)/2} ${e},${c} ${e}`}
   let o=`<path d="${d}" fill="none" stroke="#00000040" stroke-width="22" stroke-linecap="round" transform="translate(0 4)"/><path d="${d}" fill="none" stroke="#2f3b35" stroke-width="20" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#ffffffcc" stroke-width="2" stroke-dasharray="10 12"/>`;
   pts.forEach(([x,y],i)=>{
-    const done=st.done.includes(i),cur=st.cur===i;
-    const fill=done?"#00a862":cur?"#f77f00":"#ffffff";
-    const tx=done||cur?"#fff":"#13201a";
-    const lx=vert?x+34:x,ly=vert?y+5:(i%2?y-30:y+40),anc=vert?"start":"middle";
-    o+=`<g class="st" tabindex="0" role="button" data-i="${i}" aria-label="Étape ${i+1} : ${esc(L[i].t)}${done?" (terminée)":""}">
-      <circle cx="${x}" cy="${y+3}" r="${cur?22:18}" fill="#00000035"/>
-      <circle class="ring" cx="${x}" cy="${y}" r="${cur?22:18}" fill="${fill}" stroke="${cur?"#fff":"none"}" stroke-width="3"/>
-      <text x="${x}" y="${y+5}" text-anchor="middle" style="fill:${tx};font-weight:700">${done?"✓":i+1}</text>
-      <text x="${lx}" y="${ly}" text-anchor="${anc}">${esc(L[i].t)}</text></g>`;
+    const done=st.done.includes(i),cur=st.cur===i,r=cur?22:18;
+    const fill=done?"#00a862":cur?"#f77f00":"#ffffff",tx=done||cur?"#fff":"#13201a";
+    const lx=vert?x+34:x,ly=vert?y+5:(i%2?y-32:y+42),anc=vert?"start":"middle";
+    o+=`<g class="st" tabindex="0" role="button" data-i="${i}" aria-label="Étape ${i+1} : ${esc(L[i].t)}${done?" (terminée)":""}"><circle cx="${x}" cy="${y+3}" r="${r}" fill="#00000035"/><circle class="ring" cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${cur?"#fff":"none"}" stroke-width="3"/><text x="${x}" y="${y+5}" text-anchor="middle" style="fill:${tx};font-weight:700">${done?"✓":i+1}</text><text x="${lx}" y="${ly}" text-anchor="${anc}">${esc(L[i].t)}</text></g>`;
   });
   svg.innerHTML=o;
 };
@@ -167,15 +286,15 @@ svg.addEventListener("click",e=>{const g=e.target.closest(".st");if(g)go(+g.data
 svg.addEventListener("keydown",e=>{const g=e.target.closest(".st");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();go(+g.dataset.i)}});
 
 const lesson=()=>{
-  const i=st.cur,x=L[i],done=st.done.includes(i);
+  const i=st.cur,x=L[i],done=st.done.includes(i),last=i===L.length-1;
   $("lesson").innerHTML=`<div class="kicker">Étape ${i+1} sur ${L.length} · ${esc(x.t)}</div><h2>${esc(x.h)}</h2><p>${esc(x.i)}</p>
    <ol class="steps">${x.s.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
    <div class="warn"><b>Attention :</b> ${esc(x.w)}</div>
-   <p>Pour aller plus loin : <a href="${x.l[1]}">${esc(x.l[0])} (PDF officiel)</a></p>
+   <p>Pour aller plus loin : <a href="${x.l[1]}">${esc(x.l[0])}</a></p>
    <div class="row">${i>0?`<button id="prev">Étape précédente</button>`:""}
-   <button class="main" id="ok">${done?"Étape suivante":"J'ai compris, étape suivante"}</button>
+   <button class="main" id="ok">${done?(last?"Revoir le début":"Étape suivante"):(last?"J'ai compris, terminer":"J'ai compris, étape suivante")}</button>
    ${done?`<button id="undo">Marquer comme non lue</button>`:""}</div>`;
-  $("ok").onclick=()=>{if(!st.done.includes(i))st.done.push(i);go(Math.min(i+1,L.length-1))};
+  $("ok").onclick=()=>{if(!st.done.includes(i))st.done.push(i);go(last?(done?0:i):i+1)};
   if($("prev"))$("prev").onclick=()=>go(i-1);
   if($("undo"))$("undo").onclick=()=>{st.done=st.done.filter(k=>k!==i);render()};
 };
@@ -185,17 +304,36 @@ const go=i=>{st.cur=i;render();$("lesson").scrollIntoView({behavior:matchMedia("
 $("prep").innerHTML=PREP.map((p,i)=>`<label><input type="checkbox" id="prep${i}" ${st.prep.includes(i)?"checked":""}> <span>${esc(p)}</span></label>`).join("");
 $("prep").addEventListener("change",e=>{const i=+e.target.id.slice(4);st.prep=e.target.checked?[...st.prep,i]:st.prep.filter(k=>k!==i);save()});
 $("lex").innerHTML=LEX.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("");
+$("errs").innerHTML=ERR.map(([a,b])=>`<div class="card"><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join("");
+const fq=FAQ.map(([a,b])=>`<details><summary>${esc(a)}</summary><p>${esc(b)}</p></details>`);
+$("faqa").innerHTML=fq.join("");
+
+const regime=()=>{
+  const ca=+String(st.ca).replace(/[^\d]/g,"")||0,svc=st.act==="s";
+  let name,rate=null,txt;
+  if(ca<=5e6){name="Régime de l'entreprenant (taxe communale)";txt="Tu paies une taxe communale de l'entreprenant, dont le montant est fixé localement. Renseigne-toi auprès de ta mairie ou de ton centre des impôts. Paiement possible par DGI Mobile selon les cas."}
+  else if(ca<=50e6){rate=svc?.05:.04;name="Taxe d'État de l'entreprenant";txt=`Impôt calculé sur ton chiffre d'affaires, au taux de ${svc?"5 % pour les services":"4 % pour le commerce"}. Pas de TVA à déclarer. DGI Mobile est le moyen de paiement le plus simple.`}
+  else if(ca<=200e6){rate=st.cga?.04:.06;name="Régime des microentreprises";txt=`Impôt des microentreprises au taux de ${st.cga?"4 % (avec expert-comptable ou CGA)":"6 % (4 % si ta comptabilité est tenue par un expert-comptable ou un CGA)"} de ton chiffre d'affaires.`}
+  else{name="Régime du réel (simplifié ou normal)";txt="Tu déclares la TVA (18 %) et l'ITS chaque mois, et l'impôt sur les bénéfices (25 %) chaque année, sur e-impôts. Le choix entre réel simplifié et réel normal dépend de seuils à confirmer avec ton centre des impôts."}
+  $("res").innerHTML=`<p>Pour ${fmt(ca)} FCFA de CA ${svc?"en services":"en commerce"}</p><div class="big">${esc(name)}</div>
+   ${rate?`<p>Impôt annuel estimé</p><div class="num">≈ ${fmt(ca*rate)} FCFA</div><p>soit ${fmt(ca*rate/12)} FCFA par mois en moyenne (${fmt(ca)} × ${String(rate*100).replace(".",",")} %).</p>`:""}
+   <p>${esc(txt)}</p><p><a href="#calendrier">Voir le calendrier et les taux</a></p>`;
+};
+$("ca").value=st.ca;$("act").value=st.act;$("cga").checked=!!st.cga;
+$("ca").addEventListener("input",e=>{const d=e.target.value.replace(/[^\d]/g,"");st.ca=d?fmt(+d):"";e.target.value=st.ca;save();regime()});
+$("act").addEventListener("change",e=>{st.act=e.target.value;save();regime()});
+$("cga").addEventListener("change",e=>{st.cga=e.target.checked;save();regime()});
 
 const quiz=()=>{
-  $("quiz").innerHTML=Q.map(([q,o,ok,ex],n)=>{const a=st.ans[n];return `<div class="q"><p>${n+1}. ${esc(q)}</p><div class="opts">${o.map((t,j)=>`<button data-q="${n}" data-j="${j}" class="${a===undefined?"":j===ok?"ok":j===a?"ko":""}" ${a!==undefined?"disabled":""}>${esc(t)}</button>`).join("")}</div>${a!==undefined?`<p class="exp">${a===ok?"Bonne réponse.":"Pas tout à fait."} ${esc(ex)}</p>`:""}</div>`}).join("");
-  const got=Object.entries(st.ans).filter(([n,a])=>Q[n][2]===a).length,tot=Object.keys(st.ans).length;
+  $("qz").innerHTML=Q.map(([q,o,ok,ex],n)=>{const a=st.ans[n];return `<div class="q"><p>${n+1}. ${esc(q)}</p><div class="opts">${o.map((t,j)=>`<button data-q="${n}" data-j="${j}" class="${a===undefined?"":j===ok?"ok":j===a?"ko":""}" ${a!==undefined?"disabled":""}>${esc(t)}</button>`).join("")}</div>${a!==undefined?`<p class="exp">${a===ok?"Bonne réponse.":"Pas tout à fait."} ${esc(ex)}</p>`:""}</div>`}).join("");
+  const got=Object.entries(st.ans).filter(([n,a])=>Q[n]&&Q[n][2]===a).length,tot=Object.keys(st.ans).length;
   $("score").textContent=tot?`${got} / ${Q.length}`:"";
 };
-$("quiz").addEventListener("click",e=>{const b=e.target.closest("button[data-q]");if(!b)return;st.ans[b.dataset.q]=+b.dataset.j;save();quiz()});
+$("qz").addEventListener("click",e=>{const b=e.target.closest("button[data-q]");if(!b)return;st.ans[b.dataset.q]=+b.dataset.j;save();quiz()});
 $("qreset").onclick=()=>{st.ans={};save();quiz()};
 
 const render=()=>{save();draw();lesson();meter()};
-render();quiz();
+render();quiz();regime();
 }
 </script>
 </body>
