@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apprendre e-impôts CI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, warm and clear
+   IDEA a driving-school route map: six stations from "préparer" to "suivre", ticked off as you learn
+   PICTURE the route drawn large, a token on the current station, finished stations in green
+   COLOUR white ground, deep Ivorian green band, orange accent for "where you are"
+   TYPE Outfit + Source Sans 3
+   LAYOUT laptop: title band over full-width route, lesson card and side panel below; phone: route goes vertical, lesson stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1712);--ink:light-dark(#13201a,#e9f2ec);--soft:light-dark(#5b6b62,#9fb3a7);--green:#00864f;--band:light-dark(#00703f,#0a3a24);--orange:#f77f00;--panel:light-dark(#f1f7f3,#15241c);--line:light-dark(#d4e3da,#2a3e33)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#fff}
+header h1{font-size:clamp(32px,5vw,48px)}
+header p{margin:.5em 0 0;max-width:62ch;color:#d9efe2}
+.meter{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+.meter .bar{flex:1 1 220px;max-width:420px;height:10px;border-radius:6px;background:#ffffff33;overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--orange);transition:width .4s}
+.meter b{white-space:nowrap}
+.route{background:var(--band);padding-top:0}
+.fig{position:relative;height:230px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font:600 15px "Source Sans 3",sans-serif;fill:#fff}
+.fig svg .st{cursor:pointer}
+.fig svg .st:focus{outline:none}
+.fig svg .st:focus circle.ring{stroke:#fff;stroke-width:3}
+@media(max-width:600px){.fig{height:360px}}
+main .grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){main .grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px)}
+.kicker{color:var(--orange);font-weight:600}
+.card h2{font-size:clamp(28px,3.6vw,38px);margin:.15em 0 .4em}
+.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding:0 0 14px 48px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:700 15px Outfit,sans-serif}
+.warn{border-left:4px solid var(--orange);background:color-mix(in srgb,var(--orange) 12%,transparent);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px}
+button,.btn{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--green);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.main{background:var(--green);color:#fff}
+button:hover,.btn:hover{background:color-mix(in srgb,var(--green) 18%,transparent)}
+button.main:hover{background:#006b3f}
+button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+a{color:var(--green)}
+:root[data-theme=dark] a{color:#5fd39b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) a{color:#5fd39b}}
+aside h3{font-size:22px;margin-bottom:10px}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--green)}
+dl{margin:0}
+dt{font-weight:600;margin-top:10px}
+dd{margin:0;color:var(--soft)}
+.quiz h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:6px}
+.q{margin:20px 0;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.q p{font-weight:600;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opts button{justify-content:flex-start;text-align:left;border-color:var(--line);padding:10px 14px;height:auto;font-weight:400}
+.opts button.ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 18%,transparent)}
+.opts button.ko{border-color:#c0392b;background:color-mix(in srgb,#c0392b 14%,transparent)}
+.exp{margin:8px 0 0;color:var(--soft)}
+.score{font:700 clamp(28px,4vw,40px) Outfit,sans-serif;color:var(--green)}
+footer{color:var(--soft);font-size:15px;border-top:1px solid var(--line)}
+footer ul{padding-left:18px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Apprendre à utiliser e-impôts</h1>
+  <p>Le parcours complet pour déclarer et payer les impôts de ton entreprise en ligne sur le portail de la DGI de Côte d'Ivoire, en six étapes. Clique sur une étape de la route.</p>
+  <div class="meter"><div class="bar"><i id="pbar"></i></div><b id="ptxt">0 / 6 étapes</b></div>
+</div></header>
+<section class="band route"><div class="wrap"><div class="fig" id="fig"><svg id="map" role="img" aria-label="Route des six étapes"></svg></div></div></section>
+
+<main class="band"><div class="wrap grid">
+  <article class="card" id="lesson" aria-live="polite"></article>
+  <aside>
+    <div class="card check">
+      <h3>Avant de commencer</h3>
+      <div id="prep"></div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <h3>Lexique</h3>
+      <dl id="lex"></dl>
+    </div>
+  </aside>
+</div></main>
+
+<section class="band quiz"><div class="wrap card">
+  <h2>Teste-toi</h2>
+  <p>Six questions pour vérifier que tu as retenu l'essentiel. <span class="score" id="score"></span></p>
+  <div id="quiz"></div>
+  <button id="qreset">Recommencer le quiz</button>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p><b>Guide d'apprentissage non officiel</b>, rédigé à partir des guides publics de la DGI (2016-2017). L'interface et les règles ont pu changer : vérifie toujours sur le site officiel <a href="https://www.e-impots.gouv.ci">e-impots.gouv.ci</a> ou auprès de ton centre des impôts.</p>
+  <p>Guides officiels en PDF :</p>
+  <ul>
+    <li><a href="https://www.e-impots.gouv.ci/guide/presentation-portail.pdf">Présentation du portail</a></li>
+    <li><a href="https://www.e-impots.gouv.ci/guide/adhesion-e-impots.pdf">Adhésion à e-impôts</a></li>
+    <li><a href="https://www.e-impots.gouv.ci/guide/connexion-e-impots.pdf">Connexion</a></li>
+    <li><a href="https://e-impots.gouv.ci/guide/guide-utilisateur.pdf">Guide utilisateur</a> et <a href="https://e-impots.gouv.ci/guide/guide-utilisateur-connecte.pdf">guide de l'utilisateur connecté</a></li>
+  </ul>
+</div></footer>
+
+<script>
+{
+const L=[
+ {t:"Préparer",h:"Rassembler ce qu'il faut",i:"Avant de t'inscrire, ton entreprise doit déjà être connue des impôts. Sans NCC, l'inscription est impossible.",s:["Vérifie que l'entreprise a son NCC (Numéro de Compte Contribuable). Il est obtenu avec la DFE (Déclaration Fiscale d'Existence) auprès de la DGI.","Rassemble les documents de l'entreprise et du responsable demandés dans le guide d'adhésion.","Choisis le responsable de l'espace entreprise : la personne qui gérera le compte et les accès.","Prépare une adresse e-mail et un numéro de téléphone que tu consultes réellement."],w:"Si tu n'as pas de NCC, commence par la DFE auprès de ton centre des impôts.",l:["Guide de présentation","https://www.e-impots.gouv.ci/guide/presentation-portail.pdf"]},
+ {t:"Adhérer",h:"Créer l'espace entreprise",i:"L'adhésion se fait en ligne et prend environ dix minutes.",s:["Ouvre le site officiel e-impots.gouv.ci et choisis l'adhésion.","Saisis le NCC de l'entreprise.","Renseigne les informations de l'entreprise et du responsable.","Vérifie tout, puis valide la demande.","Récupère tes identifiants, dont le NTD (Numéro de Télédéclarant)."],w:"Le NTD est propre à ton entreprise. Ne le partage jamais et note-le dans un endroit sûr.",l:["Guide d'adhésion","https://www.e-impots.gouv.ci/guide/adhesion-e-impots.pdf"]},
+ {t:"Se connecter",h:"Entrer dans son espace",i:"Une fois inscrit, tu te connectes à l'espace entreprise avec tes identifiants.",s:["Tape toi-même l'adresse e-impots.gouv.ci plutôt que de suivre un lien reçu par message.","Entre ton NTD et ton mot de passe.","Découvre le tableau de bord : déclarations, paiements, historique, comptes de paiement."],w:"NTD perdu ? Contacte le Centre de Télé-services de la DGI. Méfie-toi des messages qui te demandent tes identifiants : c'est souvent une arnaque.",l:["Guide de connexion","https://www.e-impots.gouv.ci/guide/connexion-e-impots.pdf"]},
+ {t:"Déclarer",h:"Faire une déclaration",i:"Chaque impôt (TVA, ITS sur les salaires, impôt sur les bénéfices…) a son formulaire et sa période.",s:["Dans ton espace, choisis l'impôt à déclarer.","Sélectionne la période concernée (le mois, le trimestre ou l'année).","Remplis le formulaire à partir de ta comptabilité.","Relis les montants calculés, puis valide.","Enregistre ou télécharge l'accusé de déclaration."],w:"Les échéances dépendent de ton régime (réel normal, réel simplifié…). Vérifie ton calendrier fiscal pour ne pas payer de pénalités.",l:["Guide utilisateur connecté","https://e-impots.gouv.ci/guide/guide-utilisateur-connecte.pdf"]},
+ {t:"Payer",h:"Régler ses impôts",i:"Le portail permet de payer en ligne les impôts déclarés ou enrôlés.",s:["Enregistre un compte de paiement (compte bancaire de l'entreprise) dans ton espace.","Choisis la déclaration ou l'impôt à payer.","Lance le télépaiement et confirme.","Autre option : paie par mobile money avec l'application DGI Mobile, créée avec les opérateurs téléphoniques.","Garde la preuve de paiement."],w:"Assure-toi que le compte est assez approvisionné avant l'échéance : un paiement rejeté peut entraîner un retard.",l:["Guide utilisateur","https://e-impots.gouv.ci/guide/guide-utilisateur.pdf"]},
+ {t:"Suivre",h:"Garder le contrôle",i:"L'historique te montre tout ce qui a été déclaré et payé.",s:["Consulte l'historique des déclarations et des paiements.","Télécharge et classe tes justificatifs, mois par mois.","Vérifie régulièrement les accès : qui, dans l'entreprise, utilise l'espace.","Pose tes questions au Centre de Télé-services ou à ton centre des impôts en cas de doute."],w:"Un bon classement des justificatifs t'aide beaucoup en cas de contrôle fiscal.",l:["Guide utilisateur","https://e-impots.gouv.ci/guide/guide-utilisateur.pdf"]}
+];
+const PREP=["J'ai le NCC de l'entreprise","Je sais qui est le responsable de l'espace","J'ai les documents de l'entreprise à portée de main","J'ai un e-mail et un téléphone actifs","Je connais le régime fiscal de l'entreprise"];
+const LEX=[["NCC","Numéro de Compte Contribuable, l'identifiant fiscal de l'entreprise."],["DFE","Déclaration Fiscale d'Existence, la démarche qui donne le NCC."],["NTD","Numéro de Télédéclarant, l'identifiant de connexion à e-impôts. Confidentiel."],["DGI","Direction Générale des Impôts."],["DGE / CME","Direction des Grandes Entreprises et Centres des Moyennes Entreprises. Le portail y est obligatoire depuis 2018."],["TVA","Taxe sur la Valeur Ajoutée."],["ITS","Impôts sur les Traitements et Salaires, liés aux salaires versés."],["RNI / RSI","Régime du réel Normal / réel Simplifié d'Imposition."]];
+const Q=[
+ ["Sans quel numéro est-il impossible de s'inscrire sur e-impôts ?",["Le NTD","Le NCC","Le numéro de téléphone"],1,"Le NCC est demandé pour l'adhésion. Le NTD est attribué ensuite."],
+ ["Qu'est-ce que le NTD ?",["Le numéro de télédéclarant, à garder secret","Un numéro de facture","Le numéro du centre des impôts"],0,"C'est ton identifiant de connexion : ne le partage pas."],
+ ["Combien de temps prend environ l'adhésion en ligne ?",["10 minutes","2 jours","1 mois"],0,"Le formulaire se remplit en une dizaine de minutes si tu as tout préparé."],
+ ["Tu as perdu ton NTD. Que fais-tu ?",["Je recrée un compte","Je contacte le Centre de Télé-services de la DGI","Je le demande par SMS à un inconnu"],1,"Le Centre de Télé-services de la DGI t'aide à le récupérer."],
+ ["Depuis 2018, pour qui le portail est-il obligatoire ?",["Seulement les particuliers","Les grandes et moyennes entreprises (DGE, CME)","Personne"],1,"L'obligation vise d'abord les entreprises suivies à la DGE et dans les CME."],
+ ["Comment peut-on payer ses impôts en ligne ?",["Par télépaiement ou via DGI Mobile","Uniquement en espèces","Par courrier"],0,"Télépaiement depuis un compte enregistré, ou mobile money avec DGI Mobile."]
+];
+const KEY="eimpot-learn-v1";
+let st={done:[],cur:0,prep:[],ans:{}};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const svg=$("map");
+const draw=()=>{
+  const W=svg.clientWidth,H=svg.clientHeight,n=L.length,vert=W<520;
+  const pts=L.map((_,i)=>vert?[46,40+i*(H-80)/(n-1)]:[50+i*(W-100)/(n-1),i%2?H*.36:H*.56]);
+  let d=`M${pts[0][0]} ${pts[0][1]}`;
+  for(let i=1;i<n;i++){const [a,b]=pts[i-1],[c,e]=pts[i];d+=vert?` L${c} ${e}`:` C${(a+c)/2} ${b},${(a+c)/2} ${e},${c} ${e}`}
+  let o=`<path d="${d}" fill="none" stroke="#00000040" stroke-width="22" stroke-linecap="round" transform="translate(0 4)"/><path d="${d}" fill="none" stroke="#2f3b35" stroke-width="20" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#ffffffcc" stroke-width="2" stroke-dasharray="10 12"/>`;
+  pts.forEach(([x,y],i)=>{
+    const done=st.done.includes(i),cur=st.cur===i;
+    const fill=done?"#00a862":cur?"#f77f00":"#ffffff";
+    const tx=done||cur?"#fff":"#13201a";
+    const lx=vert?x+34:x,ly=vert?y+5:(i%2?y-30:y+40),anc=vert?"start":"middle";
+    o+=`<g class="st" tabindex="0" role="button" data-i="${i}" aria-label="Étape ${i+1} : ${esc(L[i].t)}${done?" (terminée)":""}">
+      <circle cx="${x}" cy="${y+3}" r="${cur?22:18}" fill="#00000035"/>
+      <circle class="ring" cx="${x}" cy="${y}" r="${cur?22:18}" fill="${fill}" stroke="${cur?"#fff":"none"}" stroke-width="3"/>
+      <text x="${x}" y="${y+5}" text-anchor="middle" style="fill:${tx};font-weight:700">${done?"✓":i+1}</text>
+      <text x="${lx}" y="${ly}" text-anchor="${anc}">${esc(L[i].t)}</text></g>`;
+  });
+  svg.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+svg.addEventListener("click",e=>{const g=e.target.closest(".st");if(g)go(+g.dataset.i)});
+svg.addEventListener("keydown",e=>{const g=e.target.closest(".st");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();go(+g.dataset.i)}});
+
+const lesson=()=>{
+  const i=st.cur,x=L[i],done=st.done.includes(i);
+  $("lesson").innerHTML=`<div class="kicker">Étape ${i+1} sur ${L.length} · ${esc(x.t)}</div><h2>${esc(x.h)}</h2><p>${esc(x.i)}</p>
+   <ol class="steps">${x.s.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+   <div class="warn"><b>Attention :</b> ${esc(x.w)}</div>
+   <p>Pour aller plus loin : <a href="${x.l[1]}">${esc(x.l[0])} (PDF officiel)</a></p>
+   <div class="row">${i>0?`<button id="prev">Étape précédente</button>`:""}
+   <button class="main" id="ok">${done?"Étape suivante":"J'ai compris, étape suivante"}</button>
+   ${done?`<button id="undo">Marquer comme non lue</button>`:""}</div>`;
+  $("ok").onclick=()=>{if(!st.done.includes(i))st.done.push(i);go(Math.min(i+1,L.length-1))};
+  if($("prev"))$("prev").onclick=()=>go(i-1);
+  if($("undo"))$("undo").onclick=()=>{st.done=st.done.filter(k=>k!==i);render()};
+};
+const meter=()=>{const k=st.done.length;$("pbar").style.width=k/L.length*100+"%";$("ptxt").textContent=k===L.length?"Parcours terminé, bravo !":`${k} / ${L.length} étapes`};
+const go=i=>{st.cur=i;render();$("lesson").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})};
+
+$("prep").innerHTML=PREP.map((p,i)=>`<label><input type="checkbox" id="prep${i}" ${st.prep.includes(i)?"checked":""}> <span>${esc(p)}</span></label>`).join("");
+$("prep").addEventListener("change",e=>{const i=+e.target.id.slice(4);st.prep=e.target.checked?[...st.prep,i]:st.prep.filter(k=>k!==i);save()});
+$("lex").innerHTML=LEX.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("");
+
+const quiz=()=>{
+  $("quiz").innerHTML=Q.map(([q,o,ok,ex],n)=>{const a=st.ans[n];return `<div class="q"><p>${n+1}. ${esc(q)}</p><div class="opts">${o.map((t,j)=>`<button data-q="${n}" data-j="${j}" class="${a===undefined?"":j===ok?"ok":j===a?"ko":""}" ${a!==undefined?"disabled":""}>${esc(t)}</button>`).join("")}</div>${a!==undefined?`<p class="exp">${a===ok?"Bonne réponse.":"Pas tout à fait."} ${esc(ex)}</p>`:""}</div>`}).join("");
+  const got=Object.entries(st.ans).filter(([n,a])=>Q[n][2]===a).length,tot=Object.keys(st.ans).length;
+  $("score").textContent=tot?`${got} / ${Q.length}`:"";
+};
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button[data-q]");if(!b)return;st.ans[b.dataset.q]=+b.dataset.j;save();quiz()});
+$("qreset").onclick=()=>{st.ans={};save();quiz()};
+
+const render=()=>{save();draw();lesson();meter()};
+render();quiz();
+}
+</script>
+</body>
+</html>
